@@ -11,8 +11,8 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Minahil Imran | 2D Game Artist &amp; UI Designer">
     <meta property="og:description" content="Pixel-art characters, sprites, app icons and cozy game worlds. Browse my game art and UI design work.">
-    <meta property="og:url" content="https://minahilimran836.github.io/portfolio/">
-    <meta property="og:image" content="https://minahilimran836.github.io/portfolio/Assets/og-image.png">
+    <meta property="og:url" content="https://portfolio-zeta-three-mp6l4coanm.vercel.app/">
+    <meta property="og:image" content="https://portfolio-zeta-three-mp6l4coanm.vercel.app/Assets/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="627">
     <meta name="twitter:card" content="summary_large_image">
@@ -219,10 +219,10 @@
             quill: {
                 from: 'art',
                 title: 'Quill App',
-                tags: ['App Icon', 'Mobile UI', 'Flutter', 'Dart'],
-                desc: 'Personalized digital journaling application designed to replicate the tactile experience of a physical notebook with page-turn interaction and sticker positioning.',
+                tags: ['UI/UX', 'App Icon', 'Mobile UI', 'Flutter'],
+                desc: 'A personalized digital journaling app designed to feel like a physical notebook, with page-turn interaction and sticker placement. The look is soft and handmade: a pink background, pastel journal covers and a handwritten-style typeface.',
                 screens: ['Assets/Quill1_cropped.jpg', 'Assets/Quill2_cropped.jpg', 'Assets/Quill3_cropped.jpg', 'Assets/Quill4_cropped.jpg'],
-                notes: 'The Quill cat-with-a-pencil app icon is my own design. The app is built in Flutter/Dart with custom canvas layout math for dynamic sticker positioning and touch-responsive page flipping.'
+                notes: 'The Quill cat-with-a-pencil app icon is my own design. Inside the app, each journal cover is built from simple circles and rounded shapes in aqua and white, so it reads as a small notebook you could hold, with a round pencil button for writing. The app itself is built in Flutter and Dart, with custom canvas layout math for sticker positioning and touch-responsive page flipping.'
             },
             crochetmi: {
                 from: 'art',
@@ -268,11 +268,12 @@
             },
             campuslife: {
                 from: 'designs',
-                title: 'Campus Life AI Companion',
-                tags: ['Kotlin', 'Android', 'Room DB', 'Firebase', 'RAG'],
-                desc: 'Student productivity application leveraging Retrieval-Augmented Generation (RAG) over local notes, integrated with Room Database and Firebase community note sharing.',
+                shared: true,
+                title: 'Campus Life',
+                tags: ['UI/UX', 'Android', 'Kotlin', 'Room DB', 'Firebase'],
+                desc: 'A student planner for Android that keeps tasks, notes and events in one place, with local search over your own notes. The interface is soft and friendly: a cream and mint palette, chunky rounded buttons and a playful rounded typeface.',
                 screens: ['Assets/CampusLife1_cropped.jpg', 'Assets/CampusLife2_cropped.jpg', 'Assets/CampusLife3_cropped.jpg', 'Assets/CampusLife4_cropped.jpg'],
-                notes: 'Implemented MVC architecture using Room DB and Kotlin Coroutines/Flow for non-blocking local storage, paired with Firebase for cloud-based note distribution.'
+                notes: 'Tasks, Notes and Events sit in a row of pill buttons at the top, so the main areas are always one tap away. The add button is pink so it stands out from the mint, and it opens into three small icon buttons, one for each kind of item. Empty screens say "Nothing to see here!" instead of leaving a blank page, and each note card shows its title, description, attached file and date in a clear order. Under the hood it uses Kotlin, Room DB and Coroutines/Flow for local storage, with Firebase for sharing notes and RAG search over your own notes.'
             }
         };
 
@@ -286,6 +287,15 @@
                     <div class="grid-card-cta">View project →</div>
                 </div>
             </a>`;
+        }
+
+        /* Which list page a project's detail page should go back to */
+        let lastList = null;
+        function detailOrigin(project) {
+            const d = projectData[project];
+            if (!d) return 'art';
+            if (d.shared && lastList) return lastList;
+            return d.from;
         }
 
         /* ── PAGE TEMPLATES ── */
@@ -366,10 +376,11 @@
                             </figure>
                         </div>
 
-                        <h3 class="art-section-title">UI &amp; brand design</h3>
+                        <h3 class="art-section-title">UI/UX &amp; brand design</h3>
                         <div class="designs-grid">
+                            ${projectCard('quill', 'Quill', 'A journaling app with a custom cat icon, pastel notebook covers, page-turn interaction and sticker placement.', 'Assets/quill.png')}
+                            ${projectCard('campuslife', 'Campus Life', 'A student planner with a soft mint and cream look, pill-shaped navigation and a friendly add button.', 'Assets/campusLife.png')}
                             ${projectCard('crochetmi', 'Crochet &amp; Mi', 'Website and pixel-art brand identity in soft pink and lavender.', 'Assets/logo.png')}
-                            ${projectCard('quill', 'Quill', 'A journaling app with a custom cat icon, page-turn interaction and sticker placement.', 'Assets/quill.png')}
                             ${projectCard('fetch', 'Fetch', 'A themed mobile interface that brings notes, Drive, Classroom and Calendar into one place.', 'Assets/fetch.png')}
                         </div>
                     </div>`;
@@ -534,7 +545,7 @@
                 title: 'Project Detail | Minahil Imran',
                 render(project) {
                     const data = projectData[project];
-                    const backPage  = (data && data.from === 'designs') ? 'designs' : 'art';
+                    const backPage  = (data && detailOrigin(project) === 'designs') ? 'designs' : 'art';
                     const backLabel = backPage === 'designs' ? '← Back to Code Projects' : '← Back to Game Art';
                     return `
                     <div class="card-scroll-area">
@@ -615,12 +626,14 @@
             const def     = pages[page] || pages.art;
             const content = document.getElementById('card-content');
 
+            if (page === 'art' || page === 'designs') lastList = page;
+
             content.classList.add('fading');
             setTimeout(() => {
                 document.title        = def.title;
                 content.innerHTML    = def.render(project);
 
-                const detailFrom = (page === 'detail' && projectData[project]) ? projectData[project].from : null;
+                const detailFrom = (page === 'detail' && projectData[project]) ? detailOrigin(project) : null;
                 document.querySelectorAll('.nav-links .spa-link').forEach(a => {
                     const target = (page === 'detail') ? detailFrom : page;
                     a.classList.toggle('active-nav', a.dataset.page === target);
