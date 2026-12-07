@@ -36,8 +36,8 @@
 
         <div class="portfolio-card">
             <nav class="nav-links" aria-label="Main">
-                <a href="#art"      class="pink   spa-link active-nav" data-page="art">Art</a>
-                <a href="#about"    class="blue   spa-link"            data-page="about">About</a>
+                <a href="#art"      class="pink   spa-link"            data-page="art">Art</a>
+                <a href="#about"    class="blue   spa-link active-nav" data-page="about">About</a>
                 <a href="#designs"  class="green  spa-link"            data-page="designs">Code</a>
                 <a href="#exp"      class="purple spa-link"            data-page="exp">Experience</a>
                 <a href="#contact"  class="pink   contact-nav spa-link" data-page="contact">Contact</a>
@@ -330,10 +330,12 @@
                             <figure class="art-piece">
                                 <div class="art-stage pixel pink">
                                     <img src="Assets/head.png" alt="Pixel-art avatar portrait">
+                                    <img src="Assets/eye-ball.png" style="width:30px;height:auto" alt="Separate eye piece for the avatar">
+                                    <img src="Assets/eye-ball.png" style="width:30px;height:auto" alt="Separate eye piece for the avatar">
                                 </div>
                                 <figcaption>
                                     <div class="art-caption-title">Pixel avatar</div>
-                                    <div class="art-caption">My portrait avatar. The eyes follow your cursor on the About page. Designed by me.</div>
+                                    <div class="art-caption">My portrait avatar, with the eyes drawn as separate pieces so they can follow your cursor on the About page. Designed by me.</div>
                                 </figcaption>
                             </figure>
                             <figure class="art-piece">
@@ -614,7 +616,7 @@
 
         /* ── ROUTER ── */
         function getRoute() {
-            const hash = location.hash.replace('#', '') || 'art';
+            const hash = location.hash.replace('#', '') || 'about';
             if (hash.startsWith('detail?project=')) {
                 return { page: 'detail', project: hash.split('=')[1] };
             }
@@ -623,7 +625,7 @@
 
         function navigate(route) {
             const { page, project } = route;
-            const def     = pages[page] || pages.art;
+            const def     = pages[page] || pages.about;
             const content = document.getElementById('card-content');
 
             if (page === 'art' || page === 'designs') lastList = page;
@@ -651,7 +653,7 @@
                 a.dataset.bound = '1';
                 a.addEventListener('click', e => {
                     e.preventDefault();
-                    const page    = a.dataset.page    || 'art';
+                    const page    = a.dataset.page    || 'about';
                     const project = a.dataset.project || null;
                     history.pushState(null, '', '#' + (project ? `detail?project=${project}` : page));
                     navigate({ page, project });
