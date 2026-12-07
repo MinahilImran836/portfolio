@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minahil Imran | Software Engineer</title>
-    <meta name="description" content="Minahil Imran: software engineer building backends, AI systems and thoughtful interfaces. Projects in LLMs, RAG, computer vision and mobile apps.">
+    <title>Minahil Imran | 2D Game Artist &amp; UI Designer</title>
+    <meta name="description" content="Minahil Imran: junior 2D game artist and UI designer. Pixel-art characters, sprites, app icons and cozy game worlds, based in Lahore, Pakistan.">
     <meta name="theme-color" content="#FBB1D2">
 
     <!-- Link preview (LinkedIn / social) -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Minahil Imran | Software Engineer">
-    <meta property="og:description" content="Backends, AI systems and thoughtful interfaces. Check out my projects in LLMs, RAG, computer vision and mobile.">
+    <meta property="og:title" content="Minahil Imran | 2D Game Artist &amp; UI Designer">
+    <meta property="og:description" content="Pixel-art characters, sprites, app icons and cozy game worlds. Browse my game art and UI design work.">
     <meta property="og:url" content="https://minahilimran836.github.io/portfolio/">
     <meta property="og:image" content="https://minahilimran836.github.io/portfolio/Assets/og-image.png">
     <meta property="og:image:width" content="1200">
@@ -22,6 +22,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="art.css">
 </head>
 <body>
 
@@ -35,10 +36,11 @@
 
         <div class="portfolio-card">
             <nav class="nav-links" aria-label="Main">
-                <a href="#about"    class="pink   spa-link active-nav" data-page="about">About</a>
-                <a href="#designs"  class="blue   spa-link"            data-page="designs">Projects</a>
-                <a href="#exp"      class="green  spa-link"            data-page="exp">Experience</a>
-                <a href="#contact"  class="purple contact-nav spa-link" data-page="contact">Contact</a>
+                <a href="#art"      class="pink   spa-link active-nav" data-page="art">Art</a>
+                <a href="#about"    class="blue   spa-link"            data-page="about">About</a>
+                <a href="#designs"  class="green  spa-link"            data-page="designs">Code</a>
+                <a href="#exp"      class="purple spa-link"            data-page="exp">Experience</a>
+                <a href="#contact"  class="pink   contact-nav spa-link" data-page="contact">Contact</a>
             </nav>
             <div id="card-content"></div>
         </div>
@@ -182,10 +184,200 @@
             next();
         }
 
+        /* ── PROJECT DATA (used by the detail page) ── */
+        const projectData = {
+            cupcake: {
+                from: 'art',
+                title: 'Cupcake Cave Adventure',
+                tags: ['2.5D Platformer', 'Co-op', 'Three.js', 'Candy World'],
+                desc: 'A 2.5D co-op candy platformer for 1 to 3 players. Bounce on pink stand mixers, catch the cupcakes the grumpy gummies throw at you, and feed them back to make it through the Cake Cave to the rainbow portal.',
+                screens: ['Assets/cupcakeAdventure1.png', 'Assets/cupcakeAdventure2.png'],
+                notes: 'A sweet world of sponge-cake cliffs, striped lollipops, jelly layers and sprinkles, with three bunny heroes in pink, aqua and purple. Squash-and-stretch animation, confetti and a procedural soundtrack keep it bouncy. Built with Three.js and plain JavaScript.',
+                link: 'https://github.com/MinahilImran836/cupcake-cave-adventure',
+                linkText: 'View on GitHub →'
+            },
+            hygge: {
+                from: 'art',
+                title: 'Hygge',
+                tags: ['Chrome Extension', 'Cozy UI', 'Live Weather', 'JavaScript'],
+                desc: 'A Chrome extension that turns the YouTube watch page into a cozy little room. The video sits on the wall next to a window, with curtains, plants and a warm lamp.',
+                screens: ['Assets/Hygge.png', 'Assets/Hygge2.png'],
+                notes: 'The view outside the window follows your real sky: sunrise, sunset, the actual moon phase and the current local weather, from clear skies to rain, fog and snow. Plain JavaScript, HTML and CSS with no frameworks.',
+                link: 'https://github.com/MinahilImran836/hygge',
+                linkText: 'View on GitHub →'
+            },
+            agentcity: {
+                from: 'art',
+                title: 'Agent City',
+                tags: ['3D Interface', 'Three.js', 'Node.js', 'AI Agents'],
+                desc: 'A 3D city of AI agents that does your work for you. Type one command and the Mayor in City Hall plans it, hands steps to the right shops, and gives you a final report while couriers run between buildings.',
+                screens: ['Assets/AgentCity.png', 'Assets/agentCity2.png'],
+                notes: 'The idea was to make a busy background system easy to understand by turning it into a place you can watch. Each shop is a tool, and couriers show work moving between them. Built with Three.js and Node.js.',
+                link: 'https://github.com/MinahilImran836/Agent-City',
+                linkText: 'View on GitHub →'
+            },
+            quill: {
+                from: 'art',
+                title: 'Quill App',
+                tags: ['App Icon', 'Mobile UI', 'Flutter', 'Dart'],
+                desc: 'Personalized digital journaling application designed to replicate the tactile experience of a physical notebook with page-turn interaction and sticker positioning.',
+                screens: ['Assets/Quill1_cropped.jpg', 'Assets/Quill2_cropped.jpg', 'Assets/Quill3_cropped.jpg', 'Assets/Quill4_cropped.jpg'],
+                notes: 'The Quill cat-with-a-pencil app icon is my own design. The app is built in Flutter/Dart with custom canvas layout math for dynamic sticker positioning and touch-responsive page flipping.'
+            },
+            crochetmi: {
+                from: 'art',
+                title: 'Crochet & Mi',
+                tags: ['Pixel Logo', 'Brand Identity', 'Website', 'UI Design'],
+                desc: 'Website and brand identity for Crochet & Mi, built around a pixel-art logo of a smiling yarn ball with a crochet hook and floating hearts.',
+                screens: ['Assets/logo.png', 'Assets/CrochetMi1.png', 'Assets/CrochetMi2.png', 'Assets/CrochetMi3.png', 'Assets/CrochetMi4.png'],
+                notes: 'The pixel logo is my own design, in a soft pink and lavender palette that carries through the whole site.',
+                link: 'https://crochetmi.vercel.app',
+                linkText: 'Visit the live site →'
+            },
+            fetch: {
+                from: 'art',
+                title: 'Fetch',
+                tags: ['Figma', 'Mobile UX', 'RAG Pipeline', 'Google APIs'],
+                desc: 'Built an AI-powered personal assistant that unifies notes, Google Drive, Google Classroom assignments, and Google Calendar. Features a custom themed interface with local RAG search over personal notes and assignment deadlines.',
+                screens: ['Assets/Fetch1.jpg', 'Assets/Fetch2.jpg', 'Assets/Fetch3.jpg', 'Assets/Fetch4.jpg'],
+                notes: 'Designed mobile touch interfaces integrated with semantic retrieval backends to ensure high visual clarity for AI-generated answers.'
+            },
+            emailassistant: {
+                from: 'designs',
+                title: 'AI Email Assistant',
+                tags: ['Python', 'Groq API', 'Gmail/Outlook APIs', 'LLM Summarization'],
+                desc: 'Unified multi-platform email automation system with LLM-powered thread summarization and calendar scheduling.',
+                screens: ['Assets/email1.png', 'Assets/email2.png'],
+                notes: 'Engineered backend polling loops and OAuth2 integrations for Gmail & Microsoft Graph APIs, routing raw MIME data into structured JSON for Groq LLM inference.'
+            },
+            styletransfer: {
+                from: 'designs',
+                title: 'Fast Neural Style Transfer Fine-Tuning',
+                tags: ['PyTorch', 'VGG-16', 'Perceptual Loss', 'Research Paper'],
+                desc: 'Conducted deep learning experiments fine-tuning a Fast Neural Style Transfer model on Flickr30k.',
+                screens: ['Assets/NST1.png', 'Assets/NST2.png'],
+                notes: 'Co-authored technical research paper analyzing content vs. style weight ratios in Neural Style Transfer. Evaluated structural retention vs artistic transformation using SSIM (0.3–0.4) and LPIPS (~0.5) metrics.'
+            },
+            cirrhosis: {
+                from: 'designs',
+                title: 'Cirrhosis Medical CV Pipeline',
+                tags: ['PyTorch', 'Computer Vision', 'Segmentation', 'Medical AI'],
+                desc: 'Diagnostic multi-model system for classification, lesion segmentation, and detection in liver imaging.',
+                screens: ['Assets/cirrhosis1.png', 'Assets/cirrhosis2.png'],
+                notes: 'Trained and evaluated multi-task neural network architectures on medical datasets. Optimized segmentation Dice scores through targeted loss functions and image preprocessing.'
+            },
+            campuslife: {
+                from: 'designs',
+                title: 'Campus Life AI Companion',
+                tags: ['Kotlin', 'Android', 'Room DB', 'Firebase', 'RAG'],
+                desc: 'Student productivity application leveraging Retrieval-Augmented Generation (RAG) over local notes, integrated with Room Database and Firebase community note sharing.',
+                screens: ['Assets/CampusLife1_cropped.jpg', 'Assets/CampusLife2_cropped.jpg', 'Assets/CampusLife3_cropped.jpg', 'Assets/CampusLife4_cropped.jpg'],
+                notes: 'Implemented MVC architecture using Room DB and Kotlin Coroutines/Flow for non-blocking local storage, paired with Firebase for cloud-based note distribution.'
+            }
+        };
+
+        function projectCard(id, title, desc, img) {
+            return `
+            <a href="#detail?project=${id}" class="grid-design-card spa-link" data-page="detail" data-project="${id}">
+                <div class="grid-card-thumb"><img loading="lazy" src="${img}" alt="${title}"></div>
+                <div class="grid-card-body">
+                    <div class="grid-card-title">${title}</div>
+                    <div class="grid-card-desc">${desc}</div>
+                    <div class="grid-card-cta">View project →</div>
+                </div>
+            </a>`;
+        }
+
         /* ── PAGE TEMPLATES ── */
         const pages = {
+            art: {
+                title: 'Game Art | Minahil Imran',
+                render() {
+                    return `
+                    <div class="card-scroll-area">
+                        <h2 class="section-heading">Game Art &amp; UI</h2>
+                        <p class="section-sub">Pixel characters, icons and cozy game worlds. Click any card for screenshots and details.</p>
+
+                        <h3 class="art-section-title first">Game worlds</h3>
+                        <div class="designs-grid">
+                            ${projectCard('cupcake', 'Cupcake Cave Adventure', 'A 2.5D co-op candy platformer with bouncy bunnies, gummy bears and a cake cave to explore.', 'Assets/cupcakeAdventure1.png')}
+                            ${projectCard('hygge', 'Hygge', 'A cozy room around your YouTube video, with a window that follows your real sky and weather.', 'Assets/Hygge.png')}
+                            ${projectCard('agentcity', 'Agent City', 'A 3D city where every building is an AI agent and couriers carry work between them.', 'Assets/AgentCity.png')}
+                        </div>
+
+                        <h3 class="art-section-title">Characters &amp; icons I designed</h3>
+                        <div class="art-gallery">
+                            <figure class="art-piece">
+                                <div class="art-stage pixel pink">
+                                    <img src="Assets/F1.png" alt="Running character sprite, frame 1">
+                                    <img src="Assets/F2.png" alt="Running character sprite, frame 2">
+                                </div>
+                                <figcaption>
+                                    <div class="art-caption-title">Running character</div>
+                                    <div class="art-caption">Two-frame run cycle sprite. Designed by me.</div>
+                                </figcaption>
+                            </figure>
+                            <figure class="art-piece">
+                                <div class="art-stage pixel pink">
+                                    <img src="Assets/head.png" alt="Pixel-art avatar portrait">
+                                </div>
+                                <figcaption>
+                                    <div class="art-caption-title">Pixel avatar</div>
+                                    <div class="art-caption">My portrait avatar. The eyes follow your cursor on the About page. Designed by me.</div>
+                                </figcaption>
+                            </figure>
+                            <figure class="art-piece">
+                                <div class="art-stage white icon-sizes">
+                                    <img class="app-icon" src="Assets/quill.png" width="72" height="72" alt="Quill icon, 72 pixels">
+                                    <img class="app-icon" src="Assets/quill.png" width="48" height="48" alt="Quill icon, 48 pixels">
+                                    <img class="app-icon" src="Assets/quill.png" width="32" height="32" alt="Quill icon, 32 pixels">
+                                    <img class="app-icon" src="Assets/quill.png" width="20" height="20" alt="Quill icon, 20 pixels">
+                                </div>
+                                <figcaption>
+                                    <div class="art-caption-title">Quill app icon</div>
+                                    <div class="art-caption">Checked at four sizes to make sure it stays readable. Designed by me.</div>
+                                </figcaption>
+                            </figure>
+                            <figure class="art-piece">
+                                <div class="art-stage white icon-sizes">
+                                    <img class="app-icon" src="Assets/logo.png" width="72" height="72" alt="Crochet and Mi logo, 72 pixels">
+                                    <img class="app-icon" src="Assets/logo.png" width="48" height="48" alt="Crochet and Mi logo, 48 pixels">
+                                    <img class="app-icon" src="Assets/logo.png" width="32" height="32" alt="Crochet and Mi logo, 32 pixels">
+                                    <img class="app-icon" src="Assets/logo.png" width="20" height="20" alt="Crochet and Mi logo, 20 pixels">
+                                </div>
+                                <figcaption>
+                                    <div class="art-caption-title">Crochet &amp; Mi logo</div>
+                                    <div class="art-caption">Pixel-art yarn ball with a crochet hook. Designed by me.</div>
+                                </figcaption>
+                            </figure>
+                            <figure class="art-piece">
+                                <div class="art-stage pink">
+                                    <div class="phone" aria-hidden="true">
+                                        <div class="phone-grid">
+                                            <div class="phone-app"><img src="Assets/quill.png" alt="">Quill</div>
+                                            <div class="phone-app"><img src="Assets/logo.png" alt="">Crochet &amp; Mi</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <figcaption>
+                                    <div class="art-caption-title">On a home screen</div>
+                                    <div class="art-caption">Both icons in a phone mockup, to see how they sit next to each other.</div>
+                                </figcaption>
+                            </figure>
+                        </div>
+
+                        <h3 class="art-section-title">UI &amp; brand design</h3>
+                        <div class="designs-grid">
+                            ${projectCard('crochetmi', 'Crochet &amp; Mi', 'Website and pixel-art brand identity in soft pink and lavender.', 'Assets/logo.png')}
+                            ${projectCard('quill', 'Quill', 'A journaling app with a custom cat icon, page-turn interaction and sticker placement.', 'Assets/quill.png')}
+                            ${projectCard('fetch', 'Fetch', 'A themed mobile interface that brings notes, Drive, Classroom and Calendar into one place.', 'Assets/fetch.png')}
+                        </div>
+                    </div>`;
+                },
+                afterRender() {}
+            },
             about: {
-                title: 'Portfolio | Minahil Imran',
+                title: 'About | Minahil Imran',
                 render() {
                     return `
                     <div class="card-scroll-area">
@@ -203,10 +395,11 @@
                             <div class="about-text-col">
                                 <div class="intro-hello">Hi there, I'm</div>
                                 <h1 class="intro-name">Minahil Imran</h1>
-                                <div class="intro-role">Software Engineer · AI &amp; Backend</div>
+                                <div class="intro-role">Junior 2D Game Artist · UI Designer</div>
                                 <p class="intro-text" id="intro-para"></p>
                                 <div class="about-cta">
-                                    <a href="#designs" class="btn btn-primary spa-link" data-page="designs">View Projects →</a>
+                                    <a href="#art" class="btn btn-primary spa-link" data-page="art">View Game Art →</a>
+                                    <a href="#designs" class="btn btn-blue spa-link" data-page="designs">Code Projects</a>
                                     <a href="#contact" class="btn spa-link" data-page="contact">Say Hello ✦</a>
                                 </div>
                             </div>
@@ -250,7 +443,7 @@
                         document.addEventListener('mousemove', eyeMove);
                     }
 
-                    const bioText = "Designing backends, AI systems, and intuitive interfaces. Bridging complex backend engineering with clean code and thoughtful product design.";
+                    const bioText = "Pixel artist and UI designer drawing characters, sprites, icons and cozy game worlds. I also build the small games and apps I design, with a software engineering background.";
                     const el = document.getElementById('intro-para');
                     if (!el) return;
                     if (introTyped) {
@@ -262,61 +455,17 @@
                 }
             },
             designs: {
-                title: 'Projects | Minahil Imran',
+                title: 'Code Projects | Minahil Imran',
                 render() {
                     return `
                     <div class="card-scroll-area">
-                        <h2 class="section-heading">Projects</h2>
-                        <p class="section-sub">A mix of AI research, LLM tooling and mobile apps. Click any card for screenshots and details.</p>
+                        <h2 class="section-heading">Engineering</h2>
+                        <p class="section-sub">AI research, LLM tooling and mobile apps. Click any card for screenshots and details.</p>
                         <div class="designs-grid">
-                            <a href="#detail?project=emailassistant" class="grid-design-card spa-link" data-page="detail" data-project="emailassistant">
-                                <div class="grid-card-thumb"><img loading="lazy" src="Assets/email.png" alt="Email Assistant"></div>
-                                <div class="grid-card-body">
-                                    <div class="grid-card-title">Email Assistant</div>
-                                    <div class="grid-card-desc">AI email management system with Groq LLM thread summarization & OAuth integrations.</div>
-                                    <div class="grid-card-cta">View project →</div>
-                                </div>
-                            </a>
-                            <a href="#detail?project=styletransfer" class="grid-design-card spa-link" data-page="detail" data-project="styletransfer">
-                                <div class="grid-card-thumb"><img loading="lazy" src="Assets/NST.png" alt="Style Transfer"></div>
-                                <div class="grid-card-body">
-                                    <div class="grid-card-title">Fast NST Tuning</div>
-                                    <div class="grid-card-desc">Deep learning experiments fine-tuning a Fast Neural Style Transfer model on Flickr30k using perceptual metrics.</div>
-                                    <div class="grid-card-cta">View project →</div>
-                                </div>
-                            </a>
-                            <a href="#detail?project=cirrhosis" class="grid-design-card spa-link" data-page="detail" data-project="cirrhosis">
-                                <div class="grid-card-thumb"><img loading="lazy" src="Assets/cirrhosis.png" alt="Cirrhosis CV"></div>
-                                <div class="grid-card-body">
-                                    <div class="grid-card-title">Cirrhosis Diagnosis</div>
-                                    <div class="grid-card-desc">Multi-task CV system combining classification, detection, and lesion segmentation for liver diagnosis.</div>
-                                    <div class="grid-card-cta">View project →</div>
-                                </div>
-                            </a>
-                            <a href="#detail?project=fetch" class="grid-design-card spa-link" data-page="detail" data-project="fetch">
-                                <div class="grid-card-thumb"><img loading="lazy" src="Assets/fetch.png" alt="Fetch"></div>
-                                <div class="grid-card-body">
-                                    <div class="grid-card-title">Fetch</div>
-                                    <div class="grid-card-desc">AI-powered assistant unifying Drive, Classroom, Calendar, and local notes using RAG context retrieval.</div>
-                                    <div class="grid-card-cta">View project →</div>
-                                </div>
-                            </a>
-                            <a href="#detail?project=campuslife" class="grid-design-card spa-link" data-page="detail" data-project="campuslife">
-                                <div class="grid-card-thumb"><img loading="lazy" src="Assets/campusLife.png" alt="Campus Life"></div>
-                                <div class="grid-card-body">
-                                    <div class="grid-card-title">Campus Life</div>
-                                    <div class="grid-card-desc">Android app with Room database, Firebase community hub, and local RAG search over academic notes.</div>
-                                    <div class="grid-card-cta">View project →</div>
-                                </div>
-                            </a>
-                            <a href="#detail?project=quill" class="grid-design-card spa-link" data-page="detail" data-project="quill">
-                                <div class="grid-card-thumb"><img loading="lazy" src="Assets/quill.png" alt="Quill"></div>
-                                <div class="grid-card-body">
-                                    <div class="grid-card-title">Quill</div>
-                                    <div class="grid-card-desc">Cross-platform digital journaling app replicating real notebook interaction with custom canvas math.</div>
-                                    <div class="grid-card-cta">View project →</div>
-                                </div>
-                            </a>
+                            ${projectCard('emailassistant', 'Email Assistant', 'AI email management system with Groq LLM thread summarization &amp; OAuth integrations.', 'Assets/email.png')}
+                            ${projectCard('styletransfer', 'Fast NST Tuning', 'Deep learning experiments fine-tuning a Fast Neural Style Transfer model on Flickr30k using perceptual metrics.', 'Assets/NST.png')}
+                            ${projectCard('cirrhosis', 'Cirrhosis Diagnosis', 'Multi-task CV system combining classification, detection, and lesion segmentation for liver diagnosis.', 'Assets/cirrhosis.png')}
+                            ${projectCard('campuslife', 'Campus Life', 'Android app with Room database, Firebase community hub, and local RAG search over academic notes.', 'Assets/campusLife.png')}
                         </div>
                     </div>`;
                 },
@@ -383,71 +532,30 @@
             },
             detail: {
                 title: 'Project Detail | Minahil Imran',
-                render() {
+                render(project) {
+                    const data = projectData[project];
+                    const backPage  = (data && data.from === 'designs') ? 'designs' : 'art';
+                    const backLabel = backPage === 'designs' ? '← Back to Code Projects' : '← Back to Game Art';
                     return `
                     <div class="card-scroll-area">
-                        <a href="#designs" class="btn detail-back-btn spa-link" data-page="designs">← Back to Projects</a>
+                        <a href="#${backPage}" class="btn detail-back-btn spa-link" data-page="${backPage}">${backLabel}</a>
                         <div class="detail-meta">
                             <h2 class="detail-title" id="detail-title"></h2>
                             <div class="detail-tags" id="detail-tags"></div>
                         </div>
                         <p class="detail-description" id="detail-desc"></p>
+                        <a class="btn btn-blue detail-link" id="detail-link" target="_blank" rel="noopener" style="display:none"></a>
                         <div class="detail-section-title">Screens & Demos</div>
                         <div class="detail-screens-grid" id="detail-screens"></div>
-                        <div class="detail-section-title">Engineering & Design Notes</div>
+                        <div class="detail-section-title">Design & Build Notes</div>
                         <p class="detail-description" id="detail-notes"></p>
                     </div>`;
                 },
                 afterRender(project) {
-                    const projects = {
-                        emailassistant: {
-                            title: 'AI Email Assistant', 
-                            tags: ['Python', 'Groq API', 'Gmail/Outlook APIs', 'LLM Summarization'],
-                            desc: 'Unified multi-platform email automation system with LLM-powered thread summarization and calendar scheduling.',
-                            screens: ['Assets/email1.png', 'Assets/email2.png'],
-                            notes: 'Engineered backend polling loops and OAuth2 integrations for Gmail & Microsoft Graph APIs, routing raw MIME data into structured JSON for Groq LLM inference.'
-                        },
-                        styletransfer: {
-                            title: 'Fast Neural Style Transfer Fine-Tuning', 
-                            tags: ['PyTorch', 'VGG-16', 'Perceptual Loss', 'Research Paper'],
-                            desc: 'Conducted deep learning experiments fine-tuning a Fast Neural Style Transfer model on Flickr30k.',
-                            screens: ['Assets/NST1.png', 'Assets/NST2.png'],
-                            notes: 'Co-authored technical research paper analyzing content vs. style weight ratios in Neural Style Transfer. Evaluated structural retention vs artistic transformation using SSIM (0.3–0.4) and LPIPS (~0.5) metrics.'
-                        },
-                        cirrhosis: {
-                            title: 'Cirrhosis Medical CV Pipeline', 
-                            tags: ['PyTorch', 'Computer Vision', 'Segmentation', 'Medical AI'],
-                            desc: 'Diagnostic multi-model system for classification, lesion segmentation, and detection in liver imaging.',
-                            screens: ['Assets/cirrhosis1.png', 'Assets/cirrhosis2.png'],
-                            notes: 'Trained and evaluated multi-task neural network architectures on medical datasets. Optimized segmentation Dice scores through targeted loss functions and image preprocessing.'
-                        },
-                        fetch: {
-                            title: 'Fetch', 
-                            tags: ['RAG Pipeline', 'Figma', 'Mobile UX', 'Google APIs'],
-                            desc: 'Built an AI-powered personal assistant that unifies notes, Google Drive, Google Classroom assignments, and Google Calendar. Features a custom themed interface with local RAG search over personal notes and assignment deadlines.',
-                            screens: ['Assets/Fetch1.jpg', 'Assets/Fetch2.jpg', 'Assets/Fetch3.jpg', 'Assets/Fetch4.jpg'],
-                            notes: 'Designed mobile touch interfaces integrated with semantic retrieval backends to ensure high visual clarity for AI-generated answers.'
-                        },
-                        campuslife: {
-                            title: 'Campus Life AI Companion', 
-                            tags: ['Kotlin', 'Android', 'Room DB', 'Firebase', 'RAG'],
-                            desc: 'Student productivity application leveraging Retrieval-Augmented Generation (RAG) over local notes, integrated with Room Database and Firebase community note sharing.',
-                            screens: ['Assets/CampusLife1_cropped.jpg', 'Assets/CampusLife2_cropped.jpg', 'Assets/CampusLife3_cropped.jpg', 'Assets/CampusLife4_cropped.jpg'],
-                            notes: 'Implemented MVC architecture using Room DB and Kotlin Coroutines/Flow for non-blocking local storage, paired with Firebase for cloud-based note distribution.'
-                        },
-                        quill: {
-                            title: 'Quill App', 
-                            tags: ['Flutter', 'Dart', 'Custom UI Math', 'Mobile App'],
-                            desc: 'Personalized digital journaling application designed to replicate the tactile experience of a physical notebook with page-turn interaction and sticker positioning.',
-                            screens: ['Assets/Quill1_cropped.jpg', 'Assets/Quill2_cropped.jpg', 'Assets/Quill3_cropped.jpg', 'Assets/Quill4_cropped.jpg'],
-                            notes: 'Developed in Flutter/Dart, optimizing custom canvas layout math to allow dynamic sticker positioning and touch-responsive page flipping.'
-                        }
-                    };
-
-                    const data = projects[project];
+                    const data = projectData[project];
                     if (!data) {
-                        history.replaceState(null, '', '#designs');
-                        navigate({ page: 'designs', project: null });
+                        history.replaceState(null, '', '#art');
+                        navigate({ page: 'art', project: null });
                         return;
                     }
                     document.title = data.title + ' | Minahil Imran';
@@ -462,6 +570,13 @@
                     });
                     document.getElementById('detail-desc').textContent  = data.desc;
                     document.getElementById('detail-notes').textContent = data.notes;
+
+                    const linkEl = document.getElementById('detail-link');
+                    if (linkEl && data.link) {
+                        linkEl.href = data.link;
+                        linkEl.textContent = data.linkText || 'View project →';
+                        linkEl.style.display = 'inline-flex';
+                    }
 
                     const grid = document.getElementById('detail-screens');
                     if (!grid) return;
@@ -488,7 +603,7 @@
 
         /* ── ROUTER ── */
         function getRoute() {
-            const hash = location.hash.replace('#', '') || 'about';
+            const hash = location.hash.replace('#', '') || 'art';
             if (hash.startsWith('detail?project=')) {
                 return { page: 'detail', project: hash.split('=')[1] };
             }
@@ -497,7 +612,7 @@
 
         function navigate(route) {
             const { page, project } = route;
-            const def     = pages[page] || pages.about;
+            const def     = pages[page] || pages.art;
             const content = document.getElementById('card-content');
 
             content.classList.add('fading');
@@ -505,9 +620,10 @@
                 document.title        = def.title;
                 content.innerHTML    = def.render(project);
 
+                const detailFrom = (page === 'detail' && projectData[project]) ? projectData[project].from : null;
                 document.querySelectorAll('.nav-links .spa-link').forEach(a => {
-                    a.classList.toggle('active-nav',
-                        a.dataset.page === page || (page === 'detail' && a.dataset.page === 'designs'));
+                    const target = (page === 'detail') ? detailFrom : page;
+                    a.classList.toggle('active-nav', a.dataset.page === target);
                 });
 
                 bindLinks();
@@ -522,7 +638,7 @@
                 a.dataset.bound = '1';
                 a.addEventListener('click', e => {
                     e.preventDefault();
-                    const page    = a.dataset.page    || 'about';
+                    const page    = a.dataset.page    || 'art';
                     const project = a.dataset.project || null;
                     history.pushState(null, '', '#' + (project ? `detail?project=${project}` : page));
                     navigate({ page, project });
